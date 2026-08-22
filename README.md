@@ -84,16 +84,56 @@ uv run mcpbench --help                # short alias, same program
 | Command | What it does |
 |---|---|
 | `check` | Verify NVIDIA MCP, Ollama, the model, MPI and the tool backend. Runs no benchmark. |
-| `mcp` | Experiment A, baseline half: the hosted NVIDIA CUDA MCP pipeline. |
+| `mcp` | Experiment A, MCP arm. `--local` runs it against a loopback MCP server. |
 | `mpi` | Experiment A, MPI half: coordinator + Ollama agent + CUDA tool worker. |
 | `transport` | Experiment B: transport microbenchmark, MPI vs local HTTP/JSON-RPC. |
 | `selftest` | Exercise the three-rank message flow with no Ollama needed. |
 | `analyze` | Statistics, CSV summaries, publication figures. |
 | `benchmark` | The complete experiment: B, then A, then analysis. |
 
+### One script for all three arms
+
+```bash
+chmod +x run_benchmark.sh       # if your transfer dropped the exec bit
+./run_benchmark.sh              # every arm the machine can run
+./run_benchmark.sh --quick      # 1 warm-up, 3 repetitions
+./run_benchmark.sh --only local_mcp,mpi_ollama
+./run_benchmark.sh --help
+```
+
+(`bash run_benchmark.sh` works too, if the file arrived non-executable.)
+
+It probes dependencies first, skips arms whose services are missing (naming
+them, never faking them), runs the rest, and prints a status table. An arm
+failing never stops the others.
+
+**Three arms, and the reason there are three:**
+
+| Arm | What it is | Needs |
+|---|---|---|
+| `local_mcp` | Real MCP protocol over loopback, serving the same CUDA corpus as the MPI tool worker | nothing |
+| `nvidia_mcp` | The hosted NVIDIA CUDA MCP endpoint | network + credentials |
+| `mpi_ollama` | The MPI pipeline with a local model | Ollama + a pulled model |
+
+`local_mcp` exists because comparing hosted MCP against MPI confounds
+*protocol* with *network location*: an internet round trip is tens of
+milliseconds, shared memory is microseconds. Whatever that comparison shows is
+mostly geography. So:
+
+```text
+local_mcp  vs  mpi_ollama   -> differs only in middleware   <- the real question
+nvidia_mcp vs  local_mcp    -> differs only in distance
+nvidia_mcp vs  mpi_ollama   -> differs in everything at once
+```
+
+`analyze` reports all three pairs with that caption attached.
+
+### Individual commands
+
 ```bash
 uv run mcp-mpi-benchmark check
 uv run mcp-mpi-benchmark transport
+uv run mcp-mpi-benchmark mcp --local
 uv run mcp-mpi-benchmark selftest
 uv run mcp-mpi-benchmark mcp  --warmup 2 --repetitions 10
 uv run mcp-mpi-benchmark mpi  --warmup 2 --repetitions 10
