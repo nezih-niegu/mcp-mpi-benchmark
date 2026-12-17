@@ -1,0 +1,147 @@
+2026-08-22T07:39:13.906Z rank=1 event=agent_ready backend=echo model=echo-selftest
+2026-08-22T07:39:13.909Z rank=1 event=tool_manifest_received n_tools=1
+2026-08-22T07:39:13.909Z rank=1 request_id=20bae196-7fd4-489d-8362-2aaa302dbfc9 query=cuda_016 event=tool_call_created duration_ms=0.082 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.912Z rank=1 request_id=20bae196-7fd4-489d-8362-2aaa302dbfc9 query=cuda_016 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.914Z rank=1 request_id=d2542c1d-1fc9-4406-95b2-08d567b821e2 query=cuda_006 event=tool_call_created duration_ms=0.011 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.916Z rank=1 request_id=d2542c1d-1fc9-4406-95b2-08d567b821e2 query=cuda_006 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.917Z rank=1 request_id=3393b321-88a9-4d1e-b79e-eeac2720bd13 query=cuda_019 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.920Z rank=1 request_id=3393b321-88a9-4d1e-b79e-eeac2720bd13 query=cuda_019 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.921Z rank=1 request_id=779ca9bd-fa41-4187-ae12-6745b527fa3d query=cuda_024 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.923Z rank=1 request_id=779ca9bd-fa41-4187-ae12-6745b527fa3d query=cuda_024 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.925Z rank=1 request_id=fd329000-1132-48ad-b189-9b56071c3b67 query=cuda_014 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.927Z rank=1 request_id=fd329000-1132-48ad-b189-9b56071c3b67 query=cuda_014 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.929Z rank=1 request_id=58727eef-9e9d-41cd-b1d4-ae463e3ef108 query=cuda_011 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.931Z rank=1 request_id=58727eef-9e9d-41cd-b1d4-ae463e3ef108 query=cuda_011 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.932Z rank=1 request_id=ce1579e4-e422-45a0-ad06-2fe0d5c00796 query=cuda_018 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.934Z rank=1 request_id=ce1579e4-e422-45a0-ad06-2fe0d5c00796 query=cuda_018 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.936Z rank=1 request_id=a0e4e974-2377-4f10-8fda-aab7f172c0c1 query=cuda_012 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.938Z rank=1 request_id=a0e4e974-2377-4f10-8fda-aab7f172c0c1 query=cuda_012 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.939Z rank=1 request_id=f04775b7-637a-4e90-84ac-7ba06d9335e9 query=cuda_015 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.942Z rank=1 request_id=f04775b7-637a-4e90-84ac-7ba06d9335e9 query=cuda_015 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.943Z rank=1 request_id=dabe5f0d-fa75-4343-9714-7524358f743f query=cuda_017 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.945Z rank=1 request_id=dabe5f0d-fa75-4343-9714-7524358f743f query=cuda_017 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.947Z rank=1 request_id=282a8164-5847-4759-8274-67d39d1f9f4d query=cuda_002 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.949Z rank=1 request_id=282a8164-5847-4759-8274-67d39d1f9f4d query=cuda_002 event=final_answer_sent success=True tokens=25
+2026-08-22T07:39:13.951Z rank=1 request_id=0b968203-f441-4009-b4ad-572dcb2ded39 query=cuda_013 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.953Z rank=1 request_id=0b968203-f441-4009-b4ad-572dcb2ded39 query=cuda_013 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.954Z rank=1 request_id=ed948bd6-4ad2-4273-92ef-02660d5a20de query=cuda_022 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.956Z rank=1 request_id=ed948bd6-4ad2-4273-92ef-02660d5a20de query=cuda_022 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.959Z rank=1 request_id=d5a1423c-0f07-468f-a5bb-166968cc4f88 query=cuda_007 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.962Z rank=1 request_id=d5a1423c-0f07-468f-a5bb-166968cc4f88 query=cuda_007 event=final_answer_sent success=True tokens=22
+2026-08-22T07:39:13.963Z rank=1 request_id=aa4e8643-ea22-4681-99af-ef5d5f7d8f1f query=cuda_010 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.966Z rank=1 request_id=aa4e8643-ea22-4681-99af-ef5d5f7d8f1f query=cuda_010 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.967Z rank=1 request_id=6fbe25b9-fb17-4b8a-9843-877ee468a3ca query=cuda_003 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.970Z rank=1 request_id=6fbe25b9-fb17-4b8a-9843-877ee468a3ca query=cuda_003 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.971Z rank=1 request_id=32c39745-5413-4ffa-906b-714b5dbf3216 query=cuda_023 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.973Z rank=1 request_id=32c39745-5413-4ffa-906b-714b5dbf3216 query=cuda_023 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.975Z rank=1 request_id=0d80262b-6a8c-4fc0-bdfa-0ab00ccc0658 query=cuda_005 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.977Z rank=1 request_id=0d80262b-6a8c-4fc0-bdfa-0ab00ccc0658 query=cuda_005 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.978Z rank=1 request_id=d63afbc3-60fc-4063-bfd6-20a0d57462d7 query=cuda_020 event=tool_call_created duration_ms=0.035 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.981Z rank=1 request_id=d63afbc3-60fc-4063-bfd6-20a0d57462d7 query=cuda_020 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.982Z rank=1 request_id=30ba207e-deee-4596-b325-40f21f4366ef query=cuda_008 event=tool_call_created duration_ms=0.052 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.985Z rank=1 request_id=30ba207e-deee-4596-b325-40f21f4366ef query=cuda_008 event=final_answer_sent success=True tokens=20
+2026-08-22T07:39:13.986Z rank=1 request_id=80241c14-9213-4772-a838-cebe2c705f54 query=cuda_009 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.989Z rank=1 request_id=80241c14-9213-4772-a838-cebe2c705f54 query=cuda_009 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:13.990Z rank=1 request_id=f089ea64-26ed-4416-ab04-dc1b59346ef0 query=cuda_001 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.992Z rank=1 request_id=f089ea64-26ed-4416-ab04-dc1b59346ef0 query=cuda_001 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:13.994Z rank=1 request_id=a3d161a8-d3a0-4cd8-a437-92f597b9d809 query=cuda_004 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.996Z rank=1 request_id=a3d161a8-d3a0-4cd8-a437-92f597b9d809 query=cuda_004 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:13.997Z rank=1 request_id=43f9236d-b96a-4ff7-aaaa-00565f21a8a8 query=cuda_021 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:13.999Z rank=1 request_id=43f9236d-b96a-4ff7-aaaa-00565f21a8a8 query=cuda_021 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.001Z rank=1 request_id=937174d9-2174-460d-b592-04b5a91655f2 query=cuda_010 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.003Z rank=1 request_id=937174d9-2174-460d-b592-04b5a91655f2 query=cuda_010 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.005Z rank=1 request_id=d2b345b7-ad0a-45cd-aec2-b0bac16952b2 query=cuda_024 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.007Z rank=1 request_id=d2b345b7-ad0a-45cd-aec2-b0bac16952b2 query=cuda_024 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.008Z rank=1 request_id=c7b9bfd6-49fc-4b3d-b2b3-c802230bccdf query=cuda_008 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.011Z rank=1 request_id=c7b9bfd6-49fc-4b3d-b2b3-c802230bccdf query=cuda_008 event=final_answer_sent success=True tokens=20
+2026-08-22T07:39:14.012Z rank=1 request_id=30ba5a1c-4014-468b-a8d0-a4872700fdbb query=cuda_004 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.014Z rank=1 request_id=30ba5a1c-4014-468b-a8d0-a4872700fdbb query=cuda_004 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.016Z rank=1 request_id=d86f5cc4-c908-43a2-a931-ef45dc8e7ffc query=cuda_022 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.018Z rank=1 request_id=d86f5cc4-c908-43a2-a931-ef45dc8e7ffc query=cuda_022 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.020Z rank=1 request_id=9246cbcf-7501-43d1-b677-4c15e6687c8d query=cuda_003 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.022Z rank=1 request_id=9246cbcf-7501-43d1-b677-4c15e6687c8d query=cuda_003 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.024Z rank=1 request_id=62c57d5a-4bc8-44a2-a743-aaf8907f32f4 query=cuda_017 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.026Z rank=1 request_id=62c57d5a-4bc8-44a2-a743-aaf8907f32f4 query=cuda_017 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.027Z rank=1 request_id=89228efc-9e16-41aa-909a-141b12e954cc query=cuda_018 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.029Z rank=1 request_id=89228efc-9e16-41aa-909a-141b12e954cc query=cuda_018 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.031Z rank=1 request_id=6a237046-cfa1-4fa1-943e-9709b2d34c24 query=cuda_020 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.033Z rank=1 request_id=6a237046-cfa1-4fa1-943e-9709b2d34c24 query=cuda_020 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.035Z rank=1 request_id=1f93afda-0f37-4a30-a6e1-74123c73bd7c query=cuda_012 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.037Z rank=1 request_id=1f93afda-0f37-4a30-a6e1-74123c73bd7c query=cuda_012 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.038Z rank=1 request_id=631d4b7f-1f84-4d13-ae6e-0a4753822ef6 query=cuda_016 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.041Z rank=1 request_id=631d4b7f-1f84-4d13-ae6e-0a4753822ef6 query=cuda_016 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.042Z rank=1 request_id=270e936f-4ba7-41f9-947d-14b9a8805c09 query=cuda_015 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.045Z rank=1 request_id=270e936f-4ba7-41f9-947d-14b9a8805c09 query=cuda_015 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.046Z rank=1 request_id=9c7a9ee9-0361-4300-9550-c8dc787a801e query=cuda_002 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.048Z rank=1 request_id=9c7a9ee9-0361-4300-9550-c8dc787a801e query=cuda_002 event=final_answer_sent success=True tokens=25
+2026-08-22T07:39:14.050Z rank=1 request_id=03dea01b-b14b-414d-895c-2e843d207142 query=cuda_021 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.052Z rank=1 request_id=03dea01b-b14b-414d-895c-2e843d207142 query=cuda_021 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.053Z rank=1 request_id=70b780db-fa55-46d3-a9ef-222dee173f8f query=cuda_013 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.056Z rank=1 request_id=70b780db-fa55-46d3-a9ef-222dee173f8f query=cuda_013 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.057Z rank=1 request_id=0e6741e7-1516-41cc-ab1f-58fd474eb17f query=cuda_007 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.060Z rank=1 request_id=0e6741e7-1516-41cc-ab1f-58fd474eb17f query=cuda_007 event=final_answer_sent success=True tokens=22
+2026-08-22T07:39:14.061Z rank=1 request_id=997ab5ff-d27f-4c91-a265-f5116ceaa73f query=cuda_005 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.063Z rank=1 request_id=997ab5ff-d27f-4c91-a265-f5116ceaa73f query=cuda_005 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.065Z rank=1 request_id=7e9fa191-92bd-4908-a635-4e0dd5f7e669 query=cuda_023 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.067Z rank=1 request_id=7e9fa191-92bd-4908-a635-4e0dd5f7e669 query=cuda_023 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.068Z rank=1 request_id=416d8e46-d0a0-462b-af2d-479d99a2421e query=cuda_011 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.071Z rank=1 request_id=416d8e46-d0a0-462b-af2d-479d99a2421e query=cuda_011 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.072Z rank=1 request_id=d52b2af7-516b-446e-849d-77d5e68aa992 query=cuda_014 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.075Z rank=1 request_id=d52b2af7-516b-446e-849d-77d5e68aa992 query=cuda_014 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.076Z rank=1 request_id=57d0acbd-4098-4074-874a-3f9b232cca0f query=cuda_006 event=tool_call_created duration_ms=0.026 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.079Z rank=1 request_id=57d0acbd-4098-4074-874a-3f9b232cca0f query=cuda_006 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.080Z rank=1 request_id=dc58c2a4-0fb6-42d9-a0b8-d4af51388cbf query=cuda_001 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.082Z rank=1 request_id=dc58c2a4-0fb6-42d9-a0b8-d4af51388cbf query=cuda_001 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:14.084Z rank=1 request_id=b47cff9e-0307-440b-91d8-f8a4a28006f7 query=cuda_009 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.086Z rank=1 request_id=b47cff9e-0307-440b-91d8-f8a4a28006f7 query=cuda_009 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:14.088Z rank=1 request_id=d00102da-e823-44f5-bf39-2b23ed7a0985 query=cuda_019 event=tool_call_created duration_ms=0.011 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.090Z rank=1 request_id=d00102da-e823-44f5-bf39-2b23ed7a0985 query=cuda_019 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.092Z rank=1 request_id=23a53ae8-eb00-486b-86f7-ab1deed41b79 query=cuda_001 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.094Z rank=1 request_id=23a53ae8-eb00-486b-86f7-ab1deed41b79 query=cuda_001 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:14.095Z rank=1 request_id=983f2ddf-75b8-4e4a-9177-144ce98d477d query=cuda_019 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.098Z rank=1 request_id=983f2ddf-75b8-4e4a-9177-144ce98d477d query=cuda_019 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.099Z rank=1 request_id=60eb9aea-912d-4399-966e-ba3c5ace7001 query=cuda_006 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.102Z rank=1 request_id=60eb9aea-912d-4399-966e-ba3c5ace7001 query=cuda_006 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.103Z rank=1 request_id=55109943-2cd1-4143-8855-ab22228c42b3 query=cuda_009 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.106Z rank=1 request_id=55109943-2cd1-4143-8855-ab22228c42b3 query=cuda_009 event=final_answer_sent success=True tokens=23
+2026-08-22T07:39:14.107Z rank=1 request_id=2033acce-c66f-40aa-a1eb-243e517a9512 query=cuda_008 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.109Z rank=1 request_id=2033acce-c66f-40aa-a1eb-243e517a9512 query=cuda_008 event=final_answer_sent success=True tokens=20
+2026-08-22T07:39:14.111Z rank=1 request_id=5f2673c9-51b1-4996-a2bc-898dc6f57b0c query=cuda_021 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.113Z rank=1 request_id=5f2673c9-51b1-4996-a2bc-898dc6f57b0c query=cuda_021 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.114Z rank=1 request_id=55ee0f0c-7f9b-4ed9-a4e4-8f203b13c6c2 query=cuda_017 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.117Z rank=1 request_id=55ee0f0c-7f9b-4ed9-a4e4-8f203b13c6c2 query=cuda_017 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.118Z rank=1 request_id=26dfe2a2-98da-49f7-b698-f697ec4678d1 query=cuda_022 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.120Z rank=1 request_id=26dfe2a2-98da-49f7-b698-f697ec4678d1 query=cuda_022 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.122Z rank=1 request_id=2fdc98b8-00dc-46f7-8ede-231b65dcdb70 query=cuda_015 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.124Z rank=1 request_id=2fdc98b8-00dc-46f7-8ede-231b65dcdb70 query=cuda_015 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.125Z rank=1 request_id=467648d0-ad34-4070-b4a1-8ce0e9f6f5b3 query=cuda_014 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.128Z rank=1 request_id=467648d0-ad34-4070-b4a1-8ce0e9f6f5b3 query=cuda_014 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.129Z rank=1 request_id=bd895fa0-47cb-43bc-9364-e1271ee336e8 query=cuda_016 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.132Z rank=1 request_id=bd895fa0-47cb-43bc-9364-e1271ee336e8 query=cuda_016 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.133Z rank=1 request_id=0fde5952-567c-47c7-bac6-7e9a30bd82ff query=cuda_005 event=tool_call_created duration_ms=0.013 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.136Z rank=1 request_id=0fde5952-567c-47c7-bac6-7e9a30bd82ff query=cuda_005 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.137Z rank=1 request_id=55556924-ee73-4e76-85c1-ab468c27e762 query=cuda_024 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.140Z rank=1 request_id=55556924-ee73-4e76-85c1-ab468c27e762 query=cuda_024 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.142Z rank=1 request_id=d177455d-854f-4b61-a1e7-7c5403ed1a32 query=cuda_004 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.144Z rank=1 request_id=d177455d-854f-4b61-a1e7-7c5403ed1a32 query=cuda_004 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.145Z rank=1 request_id=a0dcfb9f-7e50-4151-96f9-2112b9c2cfeb query=cuda_011 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.148Z rank=1 request_id=a0dcfb9f-7e50-4151-96f9-2112b9c2cfeb query=cuda_011 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.149Z rank=1 request_id=78707271-dcc7-43a4-818c-d7b7fca2f344 query=cuda_002 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.151Z rank=1 request_id=78707271-dcc7-43a4-818c-d7b7fca2f344 query=cuda_002 event=final_answer_sent success=True tokens=25
+2026-08-22T07:39:14.153Z rank=1 request_id=ca132218-e920-4098-a2ec-7d7f82806a12 query=cuda_023 event=tool_call_created duration_ms=0.009 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.155Z rank=1 request_id=ca132218-e920-4098-a2ec-7d7f82806a12 query=cuda_023 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.156Z rank=1 request_id=09a47c40-5430-4fa7-b4c4-92a2d2f6be5c query=cuda_007 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.158Z rank=1 request_id=09a47c40-5430-4fa7-b4c4-92a2d2f6be5c query=cuda_007 event=final_answer_sent success=True tokens=22
+2026-08-22T07:39:14.160Z rank=1 request_id=7f1d4f40-7c15-42a0-8882-6a22ef5bd6c7 query=cuda_012 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.162Z rank=1 request_id=7f1d4f40-7c15-42a0-8882-6a22ef5bd6c7 query=cuda_012 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.164Z rank=1 request_id=f867b6cc-72c7-424c-99ff-5f88dfb98a5d query=cuda_020 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.166Z rank=1 request_id=f867b6cc-72c7-424c-99ff-5f88dfb98a5d query=cuda_020 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.167Z rank=1 request_id=1acbaef7-43bb-40f6-a41b-99d2963b87bb query=cuda_010 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.169Z rank=1 request_id=1acbaef7-43bb-40f6-a41b-99d2963b87bb query=cuda_010 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.171Z rank=1 request_id=7d16031b-8486-42ff-9a54-fd3420af0986 query=cuda_018 event=tool_call_created duration_ms=0.007 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.173Z rank=1 request_id=7d16031b-8486-42ff-9a54-fd3420af0986 query=cuda_018 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.174Z rank=1 request_id=871946b4-24b9-4793-ba55-0ed5357f3432 query=cuda_003 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.177Z rank=1 request_id=871946b4-24b9-4793-ba55-0ed5357f3432 query=cuda_003 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.178Z rank=1 request_id=d62be12e-3c21-44ef-8a41-e105830006ef query=cuda_013 event=tool_call_created duration_ms=0.008 tool=cuda_docs_search native=True
+2026-08-22T07:39:14.180Z rank=1 request_id=d62be12e-3c21-44ef-8a41-e105830006ef query=cuda_013 event=final_answer_sent success=True tokens=26
+2026-08-22T07:39:14.182Z rank=1 event=shutdown reason=benchmark_complete

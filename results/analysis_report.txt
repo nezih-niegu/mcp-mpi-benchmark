@@ -1,0 +1,41 @@
+
+========================================================================
+BENCHMARK ANALYSIS
+========================================================================
+
+-- Experiment A: end-to-end systems --
+  NO DATA. Neither pipeline has produced measured results yet.
+
+-- Experiment B: transport microbenchmark --
+  host=vm cpus=1 ranks=3 oversubscribed=True
+    payload  transport     n    p50 ms    p95 ms    p99 ms
+      1 KiB       http   200    0.1514    1.6257    3.3912
+      1 KiB        mpi   200    6.8781    8.9502    9.1435
+     10 KiB       http   200    0.2013    2.1078    3.3129
+     10 KiB        mpi   200    0.0728    0.1032    0.1346
+    100 KiB       http   200    0.9925    4.2004    4.9020
+    100 KiB        mpi   200    0.7613    4.5945    7.2521
+      1 MiB       http   200   17.0708   21.1125   22.3726
+      1 MiB        mpi   200   15.7961   22.0217   25.2540
+
+  Speedup (HTTP round trip / MPI round trip), by payload:
+        1 KiB  0.02x
+       10 KiB  2.77x
+      100 KiB  1.30x
+        1 MiB  1.08x
+
+  CAVEAT: this host ran more MPI ranks than CPU cores, so 
+  MPI round trips include context-switch time. Re-run on a 
+  node with >= 3 cores before quoting these numbers.
+
+-- Outputs --
+  summary.csv            /home/claude/uvproj/mcp-mpi-benchmark/results/summary.csv
+  query_results.csv      /home/claude/uvproj/mcp-mpi-benchmark/results/query_results.csv
+  transport_summary.csv  /home/claude/uvproj/mcp-mpi-benchmark/results/transport_summary.csv
+  figures/               /home/claude/uvproj/mcp-mpi-benchmark/results/figures
+  figures written        3: interconnect_latency_boxplot.png/.pdf, payload_scaling.png/.pdf, latency_breakdown.png/.pdf
+  SKIPPED                total_latency_boxplot: no observations for total_ms
+  SKIPPED                ttft_boxplot: no observations for ttft_ms
+  SKIPPED                tool_latency_boxplot: no observations for tool_latency_ms
+  SKIPPED                tokens_per_second_boxplot: no observations for tokens_per_second
+  SKIPPED                success_rate: no end-to-end observations

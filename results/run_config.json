@@ -1,0 +1,44 @@
+{
+  "benchmark": {
+    "prompts": "benchmarks/prompts.json",
+    "repetitions": 3,
+    "results_dir": "results",
+    "seed": 42,
+    "timeout_seconds": 120,
+    "warmup": 0
+  },
+  "logging": {
+    "dir": "results/logs",
+    "level": "INFO"
+  },
+  "mpi": {
+    "agent_rank": 1,
+    "coordinator_rank": 0,
+    "tool_rank": 2
+  },
+  "nvidia_mcp": {
+    "protocol_version": "2025-06-18",
+    "timeout_seconds": 60,
+    "url": "https://api.copilot.nsight.ngc.nvidia.com/mcp/cuda-docs"
+  },
+  "ollama": {
+    "host": "http://localhost:11434",
+    "model": "qwen2.5:14b",
+    "num_predict": 512,
+    "temperature": 0.0
+  },
+  "tools": {
+    "backend": "local",
+    "top_k": 3
+  },
+  "transport": {
+    "payload_sizes": [
+      1024,
+      10240,
+      102400,
+      1048576
+    ],
+    "repetitions": 200,
+    "warmup": 30
+  }
+}
