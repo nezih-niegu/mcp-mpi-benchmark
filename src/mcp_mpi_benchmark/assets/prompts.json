@@ -1,0 +1,151 @@
+{
+  "dataset": "cuda-docs-benchmark",
+  "version": "1.0.0",
+  "description": "CUDA documentation queries used identically by every system under test.",
+  "prompts": [
+    {
+      "id": "cuda_001",
+      "category": "synchronization",
+      "difficulty": "basic",
+      "prompt": "How do I synchronize threads inside a CUDA block?"
+    },
+    {
+      "id": "cuda_002",
+      "category": "synchronization",
+      "difficulty": "intermediate",
+      "prompt": "Explain CUDA cooperative groups and give a minimal example."
+    },
+    {
+      "id": "cuda_003",
+      "category": "memory_model",
+      "difficulty": "basic",
+      "prompt": "What is the difference between shared, global, constant, and local memory in CUDA?"
+    },
+    {
+      "id": "cuda_004",
+      "category": "memory_optimization",
+      "difficulty": "advanced",
+      "prompt": "How can I optimize memory coalescing in a matrix transpose kernel?"
+    },
+    {
+      "id": "cuda_005",
+      "category": "streams",
+      "difficulty": "intermediate",
+      "prompt": "Write an example using CUDA streams to overlap memory transfer and kernel execution."
+    },
+    {
+      "id": "cuda_006",
+      "category": "occupancy",
+      "difficulty": "intermediate",
+      "prompt": "How should occupancy be interpreted when optimizing a CUDA kernel?"
+    },
+    {
+      "id": "cuda_007",
+      "category": "execution_model",
+      "difficulty": "basic",
+      "prompt": "What are the main causes of warp divergence?"
+    },
+    {
+      "id": "cuda_008",
+      "category": "memory_model",
+      "difficulty": "intermediate",
+      "prompt": "Explain how CUDA unified memory works."
+    },
+    {
+      "id": "cuda_009",
+      "category": "algorithms",
+      "difficulty": "advanced",
+      "prompt": "Show a CUDA implementation of parallel reduction."
+    },
+    {
+      "id": "cuda_010",
+      "category": "profiling",
+      "difficulty": "basic",
+      "prompt": "How can CUDA events be used to measure kernel execution time?"
+    },
+    {
+      "id": "cuda_011",
+      "category": "execution_model",
+      "difficulty": "basic",
+      "prompt": "What is the difference between a thread block and a warp in CUDA?"
+    },
+    {
+      "id": "cuda_012",
+      "category": "memory_management",
+      "difficulty": "intermediate",
+      "prompt": "When should I use pinned host memory instead of pageable memory in CUDA?"
+    },
+    {
+      "id": "cuda_013",
+      "category": "atomics",
+      "difficulty": "intermediate",
+      "prompt": "How do atomic operations work in CUDA and what is their performance cost?"
+    },
+    {
+      "id": "cuda_014",
+      "category": "error_handling",
+      "difficulty": "basic",
+      "prompt": "What is the correct way to check for CUDA runtime API errors after a kernel launch?"
+    },
+    {
+      "id": "cuda_015",
+      "category": "memory_optimization",
+      "difficulty": "advanced",
+      "prompt": "What causes shared memory bank conflicts and how do I avoid them?"
+    },
+    {
+      "id": "cuda_016",
+      "category": "execution_model",
+      "difficulty": "advanced",
+      "prompt": "Explain warp shuffle instructions and when they replace shared memory."
+    },
+    {
+      "id": "cuda_017",
+      "category": "compilation",
+      "difficulty": "intermediate",
+      "prompt": "What do the nvcc flags -arch, -code and -gencode control, and how do PTX and SASS differ?"
+    },
+    {
+      "id": "cuda_018",
+      "category": "graphs",
+      "difficulty": "advanced",
+      "prompt": "How do CUDA graphs reduce kernel launch overhead and how do I capture one?"
+    },
+    {
+      "id": "cuda_019",
+      "category": "memory_management",
+      "difficulty": "intermediate",
+      "prompt": "How does asynchronous memory allocation with cudaMallocAsync and memory pools work?"
+    },
+    {
+      "id": "cuda_020",
+      "category": "profiling",
+      "difficulty": "advanced",
+      "prompt": "How do I decide whether a CUDA kernel is memory bound or compute bound?"
+    },
+    {
+      "id": "cuda_021",
+      "category": "algorithms",
+      "difficulty": "advanced",
+      "prompt": "Describe a tiled matrix multiplication kernel using shared memory."
+    },
+    {
+      "id": "cuda_022",
+      "category": "streams",
+      "difficulty": "advanced",
+      "prompt": "What is the difference between the default stream, the legacy default stream and per-thread default streams?"
+    },
+    {
+      "id": "cuda_023",
+      "category": "numerics",
+      "difficulty": "intermediate",
+      "prompt": "How do fused multiply-add and the --use_fast_math flag affect floating point results in CUDA?"
+    },
+    {
+      "id": "cuda_024",
+      "category": "multi_gpu",
+      "difficulty": "advanced",
+      "prompt": "How do I use peer-to-peer access to copy data directly between two GPUs?"
+    }
+  ]
+}

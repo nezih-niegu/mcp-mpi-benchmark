@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "name": "cuda-reference-corpus",
+    "version": "1.0.0",
+    "provenance": "Originally authored reference notes written for this benchmark. This is NOT a copy of, mirror of, or substitute for NVIDIA's documentation. It exists so the MPI tool worker has a real, deterministic corpus to search when the hosted NVIDIA CUDA MCP endpoint is unreachable. Every reference_url points at the authoritative NVIDIA page for the topic; consult it for normative detail.",
+    "license": "Same license as this repository."
+  },
+  "documents": [
+    {
+      "id": "doc_syncthreads",
+      "title": "Block-level thread synchronization with __syncthreads()",
+      "section": "Programming model / synchronization",
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "keywords": ["synchronize", "syncthreads", "barrier", "block", "threads"],
+      "text": "__syncthreads() is a barrier for all threads of a single thread block. Every thread of the block must reach the same __syncthreads() call; placing it inside divergent control flow where only some threads arrive is undefined behaviour and typically hangs or corrupts results. It also acts as a memory fence for shared and global accesses made by the block, so the usual pattern is: write to shared memory, __syncthreads(), then read what other threads wrote. Variants such as __syncthreads_count(), __syncthreads_and() and __syncthreads_or() additionally reduce a predicate across the block. __syncthreads() synchronizes a block only, never the whole grid; grid-wide synchronization requires cooperative groups or separate kernel launches."
+    },
+    {
+      "id": "doc_cooperative_groups",
+      "title": "Cooperative groups",
+      "section": "Programming model / cooperative groups",
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "keywords": ["cooperative", "groups", "grid", "tile", "sync", "coalesced"],
+      "text": "Cooperative groups (header cooperative_groups.h, namespace cooperative_groups) make the synchronization scope explicit instead of implicit. A minimal example: auto block = cg::this_thread_block(); block.sync(); is equivalent to __syncthreads(). Partitioning gives sub-block groups: auto tile = cg::tiled_partition<32>(block); tile.sync(); and tiles of 32 or fewer threads expose shfl(), any(), all() and reduce() operations. Grid-wide synchronization uses cg::this_grid().sync(), which requires the kernel to be launched with cudaLaunchCooperativeKernel and a grid small enough to be co-resident on the device. cg::coalesced_threads() returns the currently active threads of a warp, which is the safe way to cooperate after divergence."
+    },
+    {
+      "id": "doc_memory_spaces",
+      "title": "CUDA memory spaces: global, shared, constant, local, register",
+      "section": "Programming model / memory hierarchy",
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "keywords": ["shared", "global", "constant", "local", "memory", "register", "hierarchy"],
+      "text": "Global memory is device DRAM: largest, highest latency, visible to all threads and persistent across kernel launches. Shared memory is on-chip, allocated per thread block with __shared__, roughly two orders of magnitude lower latency than global memory, and is the primary tool for data reuse within a block. Constant memory is a small read-only region (64 KB) served by a dedicated cache that broadcasts efficiently when every thread in a warp reads the same address. Local memory is per-thread storage that physically lives in device memory; it is used for register spills and for arrays indexed dynamically, so unexpected local memory traffic usually means spilling. Registers are the fastest storage and are private per thread; register pressure limits occupancy."
+    },
+    {
+      "id": "doc_coalescing",
+      "title": "Memory coalescing and the transpose case",
+      "section": "Performance guidelines / global memory throughput",
+      "keywords": ["coalescing", "coalesced", "transpose", "matrix", "stride", "padding"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+      "text": "A warp's global memory accesses are serviced in transactions of 32 bytes or more; throughput is maximized when the 32 threads of a warp touch consecutive addresses within as few aligned segments as possible. A naive matrix transpose reads coalesced rows but writes with a stride equal to the matrix width, so each write becomes a separate transaction. The standard fix is to stage a tile in shared memory: read a coalesced tile from global memory, __syncthreads(), then write it back coalesced along the transposed axis. Declaring the tile as __shared__ float tile[32][33] pads the second dimension so that column access does not fall into a single bank, removing the bank conflicts the tiling would otherwise introduce."
+    },
+    {
+      "id": "doc_streams_overlap",
+      "title": "Overlapping copies and compute with CUDA streams",
+      "section": "Programming model / asynchronous concurrent execution",
+      "keywords": ["streams", "overlap", "async", "memcpyasync", "pinned", "concurrent"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Work issued to different non-default streams may execute concurrently. The classic overlap pattern splits the input into chunks and issues, per stream: cudaMemcpyAsync(H2D), kernel<<<grid, block, 0, stream>>>, cudaMemcpyAsync(D2H). Two conditions are mandatory. First, host buffers must be page-locked (cudaMallocHost or cudaHostRegister); a copy from pageable memory is staged through an internal buffer and cannot overlap. Second, the copies must be the Async variants and must be issued to a non-default stream, since the legacy default stream implicitly synchronizes with all other blocking streams. Use cudaStreamSynchronize or events rather than cudaDeviceSynchronize to wait, and prefer a breadth-first issue order (all H2D, then all kernels) on devices with a single copy engine per direction."
+    },
+    {
+      "id": "doc_occupancy",
+      "title": "Interpreting occupancy",
+      "section": "Performance guidelines / occupancy",
+      "keywords": ["occupancy", "warps", "registers", "latency", "hiding", "sm"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+      "text": "Occupancy is the ratio of resident warps per SM to the architectural maximum. It matters because resident warps are what the scheduler uses to hide memory and instruction latency; it is a means, not a goal. Occupancy is limited by registers per thread, shared memory per block, block size and the hardware block limit; cudaOccupancyMaxPotentialBlockSize computes a block size that maximizes it. Raising occupancy past the point where latency is already hidden yields nothing, and can hurt if it forces register spills or shrinks the per-thread working set. Kernels with high instruction-level parallelism often reach peak throughput at 50 percent occupancy or less. Treat a low measured occupancy as a hypothesis to test with a profiler, not as a defect."
+    },
+    {
+      "id": "doc_warp_divergence",
+      "title": "Warp divergence",
+      "section": "Performance guidelines / control flow",
+      "keywords": ["divergence", "warp", "branch", "predication", "control", "flow"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Threads execute in warps of 32 in lockstep. When threads of the same warp take different paths of a branch, the paths are serialized and the warp's throughput drops proportionally to the number of distinct paths taken. Common causes are conditions derived from threadIdx or from data (if (threadIdx.x % 2)), loops whose trip count varies per thread, early returns for boundary handling, and switch statements over per-thread values. Branches whose condition is uniform across the warp cost nothing extra. Mitigations include aligning branch granularity to warp boundaries, replacing short branches with arithmetic or predication, sorting or binning data so similar work lands in the same warp, and using warp-level primitives such as __ballot_sync to make divergence explicit and cheap."
+    },
+    {
+      "id": "doc_unified_memory",
+      "title": "Unified memory",
+      "section": "Programming model / unified memory",
+      "keywords": ["unified", "managed", "cudamallocmanaged", "prefetch", "page", "fault", "migration"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "cudaMallocManaged allocates a single pointer valid on both host and device. On architectures with page-fault support the pages migrate on demand: touching managed memory from a processor that does not hold the page raises a fault and the driver migrates it, which is convenient but can dominate runtime for access patterns that ping-pong. cudaMemPrefetchAsync moves a range to a device ahead of use, and cudaMemAdvise sets hints such as cudaMemAdviseSetReadMostly (replicate for read-only data) or cudaMemAdviseSetPreferredLocation (pin the physical home). Managed memory concurrently accessed by host and device requires stream-ordered access or explicit synchronization. Unified memory simplifies porting; explicit cudaMemcpyAsync from pinned memory usually still wins for steady-state pipelines."
+    },
+    {
+      "id": "doc_reduction",
+      "title": "Parallel reduction",
+      "section": "Algorithms / reduction",
+      "keywords": ["reduction", "sum", "shuffle", "tree", "atomic", "parallel"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "A block-level reduction loads one or more elements per thread, reduces them in shared memory in a tree, then has one thread contribute the block result. Sketch: __shared__ float s[256]; s[tid] = accumulated; __syncthreads(); for (int stride = blockDim.x/2; stride > 0; stride >>= 1) { if (tid < stride) s[tid] += s[tid+stride]; __syncthreads(); } if (tid == 0) atomicAdd(out, s[0]); Sequential addressing (halving stride) avoids the bank conflicts of interleaved addressing. On modern architectures the final 32 elements are better reduced with __shfl_down_sync inside a single warp, removing both shared memory traffic and barriers. Having each thread accumulate several inputs before the tree (grid-stride loop) raises arithmetic intensity. In production, prefer CUB's DeviceReduce or cub::BlockReduce."
+    },
+    {
+      "id": "doc_events_timing",
+      "title": "Timing kernels with CUDA events",
+      "section": "Profiling / events",
+      "keywords": ["events", "timing", "elapsed", "measure", "kernel", "cudaeventrecord"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-runtime-api/",
+      "text": "CUDA events are timestamps recorded in a stream, which is what makes them the right tool for timing asynchronous GPU work. Pattern: cudaEvent_t start, stop; cudaEventCreate(&start); cudaEventCreate(&stop); cudaEventRecord(start, stream); kernel<<<...,stream>>>(); cudaEventRecord(stop, stream); cudaEventSynchronize(stop); float ms; cudaEventElapsedTime(&ms, start, stop); Elapsed time is returned in milliseconds with roughly half-microsecond resolution. Measure only after warm-up iterations, because the first launch pays context creation and JIT costs. Host-side timers around an asynchronous launch measure launch overhead rather than execution unless a synchronization point is included. cudaEventCreateWithFlags(&e, cudaEventDisableTiming) makes events used purely for stream dependencies cheaper."
+    },
+    {
+      "id": "doc_thread_block_warp",
+      "title": "Threads, warps, blocks and grids",
+      "section": "Programming model / execution hierarchy",
+      "keywords": ["warp", "block", "grid", "threadidx", "sm", "scheduler", "hierarchy"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "A kernel launch creates a grid of thread blocks; each block is assigned to one SM and never migrates. Within the SM a block is partitioned into warps of 32 consecutive threads by linearized thread index, and the warp is the unit of scheduling and instruction issue. Blocks are independent by design: there is no ordering guarantee between them and no built-in barrier across them, which is what allows the same binary to scale across SM counts. Practical consequences: choose block sizes that are multiples of 32 to avoid partially populated warps; a block size of 128 to 256 threads is a reasonable starting point; and never write code that depends on the execution order of blocks, including spin-waiting on another block."
+    },
+    {
+      "id": "doc_pinned_memory",
+      "title": "Pinned (page-locked) host memory",
+      "section": "Performance guidelines / host-device transfers",
+      "keywords": ["pinned", "page-locked", "cudamallochost", "transfer", "bandwidth", "pageable"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+      "text": "Transfers from pageable host memory are staged through a driver-managed pinned buffer, which costs an extra copy and prevents overlap with compute. Allocating with cudaMallocHost or cudaHostAlloc (or registering existing memory with cudaHostRegister) gives page-locked memory that the DMA engine can read directly, typically raising PCIe bandwidth substantially and enabling true asynchronous cudaMemcpyAsync. The trade-off is that pinned pages cannot be swapped, so over-allocating degrades whole-system performance; pin the buffers that participate in the hot transfer path, not everything. cudaHostAllocMapped additionally maps the allocation into the device address space for zero-copy access, which suits data touched once but not data that is re-read."
+    },
+    {
+      "id": "doc_atomics",
+      "title": "Atomic operations",
+      "section": "Programming model / atomic functions",
+      "keywords": ["atomic", "atomicadd", "contention", "cas", "race", "reduction"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Atomics such as atomicAdd, atomicMax, atomicExch and atomicCAS perform a read-modify-write that no other thread can interleave with, at the scope requested (device by default, _block and _system variants exist). Cost is dominated by contention rather than by the instruction: many threads hitting the same address serialize. Global atomics on modern hardware are executed at the L2 cache and are far cheaper than they once were, and shared-memory atomics are cheaper still. The standard optimization is a two-level reduction: accumulate per block into shared memory (or per warp via __shfl_down_sync), then perform one global atomic per block. Floating-point atomicAdd is not associative, so results can vary between runs."
+    },
+    {
+      "id": "doc_error_checking",
+      "title": "Checking CUDA runtime errors",
+      "section": "Runtime API / error handling",
+      "keywords": ["error", "cudagetlasterror", "checking", "launch", "asynchronous", "peekatlasterror"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-runtime-api/",
+      "text": "Kernel launches are asynchronous and return no error code, so two checks are needed. cudaGetLastError() immediately after the launch catches launch-configuration errors (too many threads, too much shared memory); a synchronizing call such as cudaDeviceSynchronize() or cudaStreamSynchronize() afterwards surfaces errors raised during execution, such as an illegal address. Wrap every API call in a macro: #define CUDA_CHECK(x) do { cudaError_t e = (x); if (e != cudaSuccess) { fprintf(stderr, \"%s:%d %s\\n\", __FILE__, __LINE__, cudaGetErrorString(e)); abort(); } } while (0). Note that cudaGetLastError() clears the sticky error state while cudaPeekAtLastError() does not. Once a context hits an unrecoverable error, all subsequent calls fail until the context is destroyed; compute-sanitizer localizes the original fault."
+    },
+    {
+      "id": "doc_bank_conflicts",
+      "title": "Shared memory bank conflicts",
+      "section": "Performance guidelines / shared memory",
+      "keywords": ["bank", "conflict", "shared", "padding", "stride", "broadcast"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+      "text": "Shared memory is divided into 32 banks of 4-byte words, and one bank can service one word per cycle per warp. If two threads of a warp access different words in the same bank the accesses serialize; an N-way conflict costs N times the cycles. Accesses to the same address are broadcast and cost nothing extra. The classic case is a 2D tile declared [32][32] accessed by column: elements a column apart land in the same bank, giving a 32-way conflict. Padding to [32][33] shifts each row by one word and removes it. Other remedies are changing the element type (a 64-bit type halves the effective bank count for a stride-1 access) and swapping the loop order so consecutive threads read consecutive words."
+    },
+    {
+      "id": "doc_warp_shuffle",
+      "title": "Warp shuffle instructions",
+      "section": "Programming model / warp-level primitives",
+      "keywords": ["shuffle", "shfl", "warp", "sync", "mask", "ballot", "exchange"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Shuffle instructions let threads of a warp read each other's registers directly: __shfl_sync, __shfl_up_sync, __shfl_down_sync and __shfl_xor_sync. Compared with staging through shared memory they use no shared memory, need no __syncthreads(), and have lower latency, which makes them the preferred implementation of warp-level reductions, scans and small transposes. Every variant takes an explicit mask of participating threads (0xffffffff for a full warp); the mask must name exactly the threads that will execute the instruction, so after divergence obtain it from __activemask() or cg::coalesced_threads(). Related primitives __ballot_sync, __any_sync, __all_sync and __match_any_sync return per-warp predicates and are the building blocks of warp-aggregated atomics."
+    },
+    {
+      "id": "doc_nvcc_arch",
+      "title": "nvcc architecture flags, PTX and SASS",
+      "section": "Compilation / nvcc",
+      "keywords": ["nvcc", "arch", "gencode", "ptx", "sass", "compute", "sm", "jit"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/",
+      "text": "PTX is a stable virtual ISA; SASS is the actual machine code for one GPU architecture. -arch=compute_XX names the virtual architecture the front end targets, -code=sm_XX names the real architecture whose SASS is embedded, and -gencode arch=compute_XX,code=sm_XX repeats the pair so one fatbinary can carry several. Including -gencode arch=compute_XX,code=compute_XX embeds PTX as well, which lets the driver JIT-compile for a future GPU at the cost of a one-time compilation on first launch (cacheable via CUDA_CACHE_PATH). The shorthand -arch=sm_XX expands to the matching pair. Building without the architecture actually present on the target machine is the usual cause of a no kernel image is available for execution error."
+    },
+    {
+      "id": "doc_cuda_graphs",
+      "title": "CUDA graphs",
+      "section": "Programming model / CUDA graphs",
+      "keywords": ["graph", "capture", "launch", "overhead", "instantiate", "stream"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "A CUDA graph records a set of operations and their dependencies once, so that a repeated sequence is submitted with a single launch instead of one launch per node. This removes most per-launch CPU overhead, which dominates when many small kernels run in sequence. The usual construction is stream capture: cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal); issue the normal sequence of kernels and async copies; cudaStreamEndCapture(stream, &graph); cudaGraphInstantiate(&exec, graph, nullptr, nullptr, 0); then cudaGraphLaunch(exec, stream) per iteration. Graphs can also be built node by node with cudaGraphAddKernelNode. Parameters that change between iterations are updated with cudaGraphExecKernelNodeSetParams or cudaGraphExecUpdate, avoiding re-instantiation. Capture requires that the recorded work be free of synchronizing calls and of host-side control flow that depends on results."
+    },
+    {
+      "id": "doc_mallocasync",
+      "title": "Stream-ordered allocation and memory pools",
+      "section": "Runtime API / memory pools",
+      "keywords": ["cudamallocasync", "pool", "stream", "ordered", "allocation", "free"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-runtime-api/",
+      "text": "cudaMallocAsync and cudaFreeAsync make allocation stream-ordered: the allocation is usable by work issued into that stream after the call, and the free takes effect after previously issued work completes. Because they draw from a memory pool, the expensive driver-level allocation happens rarely instead of on every call, so allocation stops being an implicit synchronization point in the steady state. The default pool grows on demand and is trimmed at synchronization; cudaMemPoolSetAttribute with cudaMemPoolAttrReleaseThreshold keeps a chosen number of bytes cached instead of returning them to the driver. Pointers from a pool can be shared across streams only with correct event-based ordering, and cudaMemPoolTrimTo releases unused memory back explicitly."
+    },
+    {
+      "id": "doc_roofline",
+      "title": "Deciding whether a kernel is memory bound or compute bound",
+      "section": "Profiling / performance analysis",
+      "keywords": ["roofline", "memory", "bound", "compute", "arithmetic", "intensity", "ncu", "profiler"],
+      "reference_url": "https://docs.nvidia.com/nsight-compute/",
+      "text": "Compute arithmetic intensity: useful FLOPs divided by bytes moved to and from DRAM. Compare it with the device's ridge point, the ratio of peak FLOP/s to peak memory bandwidth; below the ridge the kernel is memory bound, above it compute bound. In practice, run Nsight Compute and read the Speed Of Light section: it reports achieved percentages of peak compute and peak memory, and the larger of the two identifies the limiter. Sustained DRAM throughput near peak with low SM utilization means memory bound, and the remedies are coalescing, caching in shared memory, raising reuse, or shrinking the data type. High SM utilization with low memory throughput means compute bound, and the remedies are cheaper math, fewer redundant operations, or better instruction mix. Low values on both usually indicate latency bound behaviour: too few resident warps, long dependency chains, or synchronization stalls."
+    },
+    {
+      "id": "doc_tiled_matmul",
+      "title": "Tiled matrix multiplication with shared memory",
+      "section": "Algorithms / GEMM",
+      "keywords": ["matrix", "multiplication", "tiled", "shared", "gemm", "tile", "reuse"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "The naive GEMM kernel reads O(N) elements from global memory per output element. Tiling raises reuse: each block computes a TILE x TILE tile of C, looping over the K dimension in steps of TILE. Per step every thread loads one element of A and one of B into __shared__ float As[TILE][TILE], Bs[TILE][TILE]; then __syncthreads(); each thread accumulates sum += As[ty][k] * Bs[k][tx] over k; then __syncthreads() again before the next tile overwrites shared memory. Both barriers are required. With TILE = 32 each element loaded from global memory is reused 32 times, cutting DRAM traffic by the same factor. Further gains come from having each thread compute several outputs (register tiling), double buffering the shared tiles, and vectorized float4 loads. Production code should call cuBLAS or CUTLASS."
+    },
+    {
+      "id": "doc_default_stream",
+      "title": "Default, legacy and per-thread default streams",
+      "section": "Programming model / streams",
+      "keywords": ["default", "stream", "legacy", "per-thread", "null", "synchronization"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Work issued without a stream argument goes to the default (null) stream. Under the legacy semantics that stream implicitly synchronizes with every blocking stream in the context: an operation in the legacy default stream will not begin until all prior work in blocking streams completes, and subsequent work in those streams waits for it. That single rule is the reason overlap silently disappears in mixed code. Compiling with --default-stream per-thread (or defining CUDA_API_PER_THREAD_DEFAULT_STREAM) gives each host thread its own default stream with no implicit cross-stream synchronization, which suits multithreaded hosts. Streams created with cudaStreamCreateWithFlags(&s, cudaStreamNonBlocking) opt out of synchronizing with the legacy default stream. cudaStreamLegacy and cudaStreamPerThread name the two behaviours explicitly."
+    },
+    {
+      "id": "doc_fmad_fastmath",
+      "title": "FMA contraction and --use_fast_math",
+      "section": "Numerics / floating point",
+      "keywords": ["fma", "fmad", "fast", "math", "precision", "floating", "point", "denormal"],
+      "reference_url": "https://docs.nvidia.com/cuda/floating-point/",
+      "text": "nvcc contracts a multiply followed by an add into a single fused multiply-add by default (-fmad=true). FMA rounds once instead of twice, so it is generally more accurate than separate operations, but it changes results bit-for-bit relative to a CPU that did not contract, which is a common source of host/device mismatch in tests. -fmad=false disables it. --use_fast_math is a much broader switch: it implies -ftz=true (flush denormals to zero), -prec-div=false, -prec-sqrt=false and maps functions such as sinf, expf and powf to the lower-precision intrinsics (__sinf, __expf). It can be a large speedup for graphics-style workloads and is inappropriate where accuracy is contractual. Prefer selecting individual intrinsics for the few hot functions that tolerate reduced precision rather than applying the global flag."
+    },
+    {
+      "id": "doc_p2p",
+      "title": "Peer-to-peer access between GPUs",
+      "section": "Multi-GPU / peer access",
+      "keywords": ["peer", "p2p", "multi-gpu", "nvlink", "memcpypeer", "canaccesspeer"],
+      "reference_url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "text": "Query support first with cudaDeviceCanAccessPeer(&ok, dev0, dev1); support depends on the interconnect topology (NVLink, or PCIe under the same root complex) and on the platform. Then, from the context of dev0, call cudaDeviceEnablePeerAccess(dev1, 0), and repeat symmetrically from dev1 if both directions are needed. Once enabled, a kernel on dev0 may dereference pointers allocated on dev1 directly, and cudaMemcpyPeerAsync copies device to device without staging through host memory. Without peer access, the same copy falls back to a host round trip and roughly halves effective bandwidth. Peer access consumes address-space resources and is enabled per ordered pair, so enable only the pairs actually used; cudaDeviceDisablePeerAccess releases it."
+    }
+  ]
+}

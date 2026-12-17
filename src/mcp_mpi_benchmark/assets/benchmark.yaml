@@ -1,0 +1,46 @@
+# Every value here can be overridden by an environment variable
+# (see src/common/config.py :: ENV_OVERRIDES) and then by a CLI flag.
+benchmark:
+  warmup: 2
+  repetitions: 10
+  seed: 42
+  timeout_seconds: 120
+  prompts: "benchmarks/prompts.json"
+  results_dir: "results"
+
+ollama:
+  host: "http://localhost:11434"
+  # Override with OLLAMA_MODEL. Must be a tool-capable model already pulled
+  # locally; the benchmark never downloads models for you.
+  model: "qwen2.5:14b"
+  num_predict: 512
+  temperature: 0.0
+
+nvidia_mcp:
+  url: "https://api.copilot.nsight.ngc.nvidia.com/mcp/cuda-docs"
+  protocol_version: "2025-06-18"
+  timeout_seconds: 60
+
+mpi:
+  coordinator_rank: 0
+  agent_rank: 1
+  tool_rank: 2
+
+tools:
+  # local      -> offline corpus in data/cuda_reference_corpus.json
+  # nvidia_mcp -> rank 2 proxies to the hosted NVIDIA CUDA MCP server
+  backend: "local"
+  top_k: 3
+
+transport:
+  payload_sizes:
+    - 1024
+    - 10240
+    - 102400
+    - 1048576
+  warmup: 30
+  repetitions: 200
+
+logging:
+  level: "INFO"
+  dir: "results/logs"
